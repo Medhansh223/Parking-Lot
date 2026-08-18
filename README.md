@@ -73,8 +73,20 @@ clang++ -std=c++17 main.cpp -o parking_lot
 ./parking_lot_app
 ```
 
----
-
 ## 📐 Design & Architecture
 
-The low-level design utilizes the **Factory Pattern** to separate creation logic from the orchestrators. The **Strategy Pattern** is applied to isolate the algorithm interfaces for pricing calculations and payment transactions, keeping the main parking engine decoupled. Polymorphism is used across vehicles (`Vehicle`), gates (`Gate`), pricing (`PricingStrategy`), and payments (`PaymentStrategy`) to support easy extension of the system.
+The low-level design utilizes the following patterns:
+
+### 1. Strategy Pattern
+Used to decouple and swap algorithms at runtime:
+* **`PricingStrategy`**: Implemented by [TimeBasedPricing](file:///Users/medhansh/Desktop/parking_lot/strategy/pricing/TimeBasedPricing.h) (peak/non-peak calculation) and [EventBasedPricing](file:///Users/medhansh/Desktop/parking_lot/strategy/pricing/EventBasedPricing.h) (flat hourly rate).
+* **`PaymentStrategy`**: Implemented by [CashPayment](file:///Users/medhansh/Desktop/parking_lot/strategy/payment/CashPayment.h), [UpiPayment](file:///Users/medhansh/Desktop/parking_lot/strategy/payment/UpiPayment.h), and [CardPayment](file:///Users/medhansh/Desktop/parking_lot/strategy/payment/CardPayment.h).
+
+### 2. Factory Pattern
+Encapsulates object creation logic:
+* **`VehicleFactory`**: Instantiates concrete `Vehicle` subclasses (`Car`, `Bike`, `Truck`).
+* **`PricingStrategyFactory`**: Instantiates different pricing strategies.
+* **`PaymentStrategyFactory`**: Instantiates payment strategies based on `PaymentMode`.
+
+### 3. Builder Pattern
+* **`Ticket::Builder`**: A nested builder class inside `Ticket` to construct immutable `Ticket` objects step-by-step with clean method chaining.
