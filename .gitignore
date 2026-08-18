@@ -1,0 +1,4 @@
+*.o
+parking_lot_app
+parking_lot
+.DS_Store
