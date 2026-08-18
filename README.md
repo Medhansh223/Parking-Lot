@@ -25,7 +25,7 @@ This project is designed with modularity, extensibility, and clean Low-Level Des
 │   ├── GateType.h          # Enum representing gate type (ENTRY, EXIT)
 │   ├── PaymentMode.h       # Enum representing payment mode (CASH, UPI, CARD)
 │   ├── PaymentStatus.h     # Enum representing payment status (PENDING, SUCCESS, FAILED)
-│   ├── PricingStrategyType.h# Enum representing pricing model type
+│   ├── PricingStrategyType.h # Enum representing pricing model type
 │   └── VehicleType.h       # Enum representing vehicle type (CAR, BIKE, TRUCK)
 ├── factory
 │   ├── PaymentStrategyFactory.h # Factory for instantiating payment methods
@@ -49,7 +49,7 @@ This project is designed with modularity, extensibility, and clean Low-Level Des
 │   ├── payment
 │   │   ├── CardPayment.h   # Card transaction payment strategy
 │   │   ├── CashPayment.h   # Cash transaction payment strategy
-│   │   ├── PaymentStrategy.h# Abstract interface class for payments
+│   │   ├── PaymentStrategy.h # Abstract interface class for payments
 │   │   └── UpiPayment.h    # UPI transaction payment strategy
 │   └── pricing
 │       ├── EventBasedPricing.h# Flat rate hourly pricing strategy implementation
