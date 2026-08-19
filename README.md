@@ -52,9 +52,9 @@ This project is designed with modularity, extensibility, and clean Low-Level Des
 │   │   ├── PaymentStrategy.h # Abstract interface class for payments
 │   │   └── UpiPayment.h    # UPI transaction payment strategy
 │   └── pricing
-│       ├── EventBasedPricing.h# Flat rate hourly pricing strategy implementation
-│       ├── PricingStrategy.h# Abstract interface class for fee calculations
-│       └── TimeBasedPricing.h# Peak-sensitive hourly pricing strategy implementation
+│       ├── EventBasedPricing.h # Flat rate hourly pricing strategy implementation
+│       ├── PricingStrategy.h # Abstract interface class for fee calculations
+│       └── TimeBasedPricing.h # Peak-sensitive hourly pricing strategy implementation
 └── utils
     └── DateTimeParser.h    # Stream-based standard date-time string parser utility
 ```
