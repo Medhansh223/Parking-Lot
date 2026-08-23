@@ -1,4 +1,5 @@
 #include <iostream>
+#include <thread>
 #include "enums/VehicleType.h"
 #include "enums/PricingStrategyType.h"
 #include "enums/PaymentMode.h"
@@ -50,7 +51,39 @@ int main() {
 
     lot.printStatus();
 
+    cout << "--- Concurrency Simulation ---" << endl;
+
+    // Create two bikes trying to park concurrently
+    Vehicle* bike1 = vehicleFactory.create("MH12AB1111", VehicleType::BIKE);
+    Vehicle* bike2 = vehicleFactory.create("MH12CD2222", VehicleType::BIKE);
+    auto bikeEntryTime = dtParser.parse("22 May 10:00 AM 2025");
+
+    Ticket ticket1;
+    Ticket ticket2;
+
+    // Start concurrent park operations
+    thread t1([&]() {
+        ticket1 = entryGate.parkVehicle(bike1, bikeEntryTime);
+    });
+    thread t2([&]() {
+        ticket2 = entryGate.parkVehicle(bike2, bikeEntryTime);
+    });
+
+    t1.join(); // wait for the threads to finish.
+    t2.join();
+
+    lot.printStatus();
+    auto bikeexitTime = dtParser.parse("22 May 12:00 PM 2025");
+    if(ticket1.getTicketId() != "") {
+        exitGate.unparkVehicle(ticket1.getTicketId(), bikeexitTime, PaymentMode::UPI);
+    }
+    else {
+        exitGate.unparkVehicle(ticket2.getTicketId(), bikeexitTime, PaymentMode::UPI);
+    }
+
     delete car;
+    delete bike1;
+    delete bike2;
 
     return 0;
 }

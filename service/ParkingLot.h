@@ -21,7 +21,7 @@ private:
     unordered_map<string, ParkingFloor> floors;
     unordered_map<string, Ticket> activeTickets;
     PricingStrategy* pricingStrategy;
-    mutable mutex lotMutex;
+    mutex mtx;
     int ticketCounter = 0; // Simple incrementing counter for ticket IDs
 
     string generateTicketId() {
@@ -38,18 +38,18 @@ public:
     }
 
     void addFloor(const ParkingFloor& floor) {
-        lock_guard<mutex> lock(lotMutex);
+        lock_guard<mutex> lock(mtx);
         floors.insert({floor.getId(), floor});
     }
 
     void setPricingStrategy(PricingStrategy* strategy) {
-        lock_guard<mutex> lock(lotMutex);
+        lock_guard<mutex> lock(mtx);
         delete pricingStrategy;
         pricingStrategy = strategy;
     }
 
     Ticket parkVehicle(Vehicle* vehicle, time_t entryTime) {
-        lock_guard<mutex> lock(lotMutex);
+        lock_guard<mutex> lock(mtx);
         for (auto& pair : floors) {
             ParkingFloor& floor = pair.second;
             ParkingSpot* spot = floor.findAvailableSpot(vehicle->getType());
@@ -75,7 +75,7 @@ public:
     }
 
     void unparkVehicle(const string& ticketId, time_t exitTime, PaymentMode paymentMode) {
-        lock_guard<mutex> lock(lotMutex);
+        lock_guard<mutex> lock(mtx);
         auto it = activeTickets.find(ticketId);
         if (it == activeTickets.end()) {
             cout << "Invalid ticket ID." << endl;
@@ -109,8 +109,8 @@ public:
         cout << "Vehicle exited. Fee charged: \u20B9" << fee << endl;
     }
 
-    void printStatus() const {
-        lock_guard<mutex> lock(lotMutex);
+    void printStatus() {
+        lock_guard<mutex> lock(mtx);
         for (const auto& floorPair : floors) {
             const ParkingFloor& floor = floorPair.second;
             cout << "Floor: " << floor.getId() << endl;
